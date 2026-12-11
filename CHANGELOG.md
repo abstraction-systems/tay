@@ -1,5 +1,11 @@
 # Changelog
 
+## Tay 2.1.1 and Python SDK 1.5.1 — 2026-12-11
+
+- Update Phoenix to 1.8.18 and Bandit to 1.15.0.
+- Add Python 3.15 support in Python SDK 1.5.1 and run the example worker on
+  Python 3.15.
+
 ## Tay 2.1.0, Python SDK 1.5.0 and Node.js SDK 1.1.0 — 2026-11-16
 
 - Add persistent dependency availability gates shared across queues. Explicit

@@ -74,7 +74,7 @@ Install the wheel into a fresh virtual environment and verify both `import tay`
 and `tay-worker --help` before uploading it.
 
 Run Node.js checks with Node.js 22 or later. CI tests the SDK on Node.js 22,
-24 and 26 and Python on 3.11–3.14. For compaction-only iteration, use the
+24 and 26 and Python on 3.11–3.15. For compaction-only iteration, use the
 [reusable cold-store fixtures](bench/README.md#reusable-compaction-fixtures).
 The fixture harness reports restore, startup, delta setup and compaction
 separately. Extended qualification, performance comparisons and soaks are

@@ -1,4 +1,4 @@
-FROM python:3.13-slim
+FROM python:3.15-slim
 
 RUN groupadd --system --gid 10001 tay \
     && useradd --system --uid 10002 --gid tay --create-home worker

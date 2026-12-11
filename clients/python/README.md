@@ -1,9 +1,11 @@
 # Tay Python SDK
 
 `tay` provides producer and worker clients for Tay's local Unix-domain socket
-and HTTP/JSON API. Both transports use only the Python standard library;
-encrypted PKCS#12 credentials are an optional extra. `Tay()` needs no socket
-setting: it uses the same discovery
+and HTTP/JSON API. The SDK supports Python 3.11 through 3.15. Both transports
+use the Python standard library. Encrypted PKCS#12 credentials are an optional
+extra.
+
+`Tay()` needs no socket setting. It uses the same discovery
 contract as the Elixir Engine (explicit path, `TAY_SOCKET_PATH`, an existing
 shared `/run/tay` directory, XDG runtime,
 `TMPDIR`, then `/tmp/tay-<uid>`). It is intentionally a separately installable

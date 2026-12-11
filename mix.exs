@@ -3,7 +3,7 @@ Code.require_file("mix_helpers/tay_native_editor.exs", __DIR__)
 
 defmodule Tay.MixProject do
   use Mix.Project
-  @version "2.1.0"
+  @version "2.1.1"
   @source_url "https://github.com/abstraction-systems/tay"
 
   def project do
@@ -27,8 +27,8 @@ defmodule Tay.MixProject do
       deps: [
         {:telemetry, "~> 1.4"},
         {:telemetry_metrics, "~> 1.2"},
-        {:bandit, "~> 1.14.1"},
-        {:phoenix, "~> 1.8"},
+        {:bandit, "~> 1.15.0"},
+        {:phoenix, "~> 1.8.18"},
         {:phoenix_live_view, "~> 1.2"},
         {:phoenix_html, "~> 4.4"},
         {:jason, "~> 1.4"},
