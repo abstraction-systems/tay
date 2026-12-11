@@ -179,7 +179,11 @@ jobs:
           from urllib.request import urlopen
 
           version = os.environ["PACKAGE_VERSION"]
-          distributions = {path.name for path in Path("clients/python/dist").iterdir() if path.is_file()}
+          distributions = {
+              path.name
+              for path in Path("clients/python/dist").iterdir()
+              if path.is_file() and path.name.endswith((".whl", ".tar.gz", ".zip"))
+          }
           if not distributions:
               raise SystemExit("No built distributions found")
 
