@@ -129,6 +129,7 @@ jobs:
         uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3, node24
 
       - name: Verify tag and package version
+        id: version
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
           PREVIOUS_TAG: ${{ needs.changes.outputs.previous_tag }}
@@ -151,6 +152,7 @@ jobs:
             previous_version=$(git show "$PREVIOUS_TAG:clients/python/pyproject.toml" 2>/dev/null | sed -n 's/^[[:space:]]*version = "\([^"]*\)"/\1/p')
             test -z "$previous_version" || test "$package_version" != "$previous_version"
           fi
+          printf 'package_version=%s\n' "$package_version" >> "$GITHUB_OUTPUT"
 
       - name: Qualify Python client
         run: |
@@ -164,7 +166,44 @@ jobs:
           uv build clients/python
           uv run --with twine twine check clients/python/dist/*
 
+      - name: Check which distributions are already on PyPI
+        id: pypi_files
+        env:
+          PACKAGE_VERSION: ${{ steps.version.outputs.package_version }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from urllib.error import HTTPError
+          from urllib.request import urlopen
+
+          version = os.environ["PACKAGE_VERSION"]
+          distributions = {path.name for path in Path("clients/python/dist").iterdir() if path.is_file()}
+          if not distributions:
+              raise SystemExit("No built distributions found")
+
+          try:
+              with urlopen(f"https://pypi.org/pypi/tay-client/{version}/json", timeout=20) as response:
+                  published = {file["filename"] for file in json.load(response)["urls"]}
+          except HTTPError as error:
+              if error.code != 404:
+                  raise
+              published = set()
+
+          missing = distributions - published
+          if missing:
+              print(f"Distributions missing from PyPI: {', '.join(sorted(missing))}")
+          else:
+              print(f"All tay-client {version} distributions are already on PyPI. Skipping upload.")
+
+          with Path(os.environ["GITHUB_OUTPUT"]).open("a") as output:
+              print(f"upload_needed={str(bool(missing)).lower()}", file=output)
+          PY
+
       - name: Publish distributions to PyPI
+        if: steps.pypi_files.outputs.upload_needed == 'true'
         uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # release/v1
         with:
           packages-dir: clients/python/dist/
+          skip-existing: true
